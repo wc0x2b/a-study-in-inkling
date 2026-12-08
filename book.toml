@@ -1,0 +1,8 @@
+[book]
+title = "maki with Inkling 2 Mini: recommendations from the bench"
+authors = ["wcampbell"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
