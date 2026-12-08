@@ -52,6 +52,5 @@ install coreutils and use `gtimeout` in place of `timeout`.
 
 ## Differences from the bench runs
 
-- The G5OLS runs used an older `session_notes`. See [Plugins](plugins.md).
-- The bench put the 4 test images in the hidden tests. The model downloads
-  them itself, from the links in the prompt.
+The G5OLS runs used an older `session_notes` than the maki-local-models
+package has. See [Plugins](plugins.md).
