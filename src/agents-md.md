@@ -1,6 +1,6 @@
 # AGENTS.md rules
 
-Use the `AGENTS.md` in [The config files](files.md). These are the rules
+Use the `AGENTS.md` in [Config files](files.md). These are the rules
 that the bench results support.
 
 ## Do not tell the model to ask you

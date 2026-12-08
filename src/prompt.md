@@ -9,7 +9,7 @@ maki -p --yolo --output-format stream-json --verbose \
   -m openrouter-128k/thinkingmachines/inkling-2-mini "<prompt>"
 ```
 
-The `openrouter-128k` provider is in [The config files](files.md). After the
+The `openrouter-128k` provider is in [Config files](files.md). After the
 run, the bench added 6 hidden tests to the `backhand` package and ran them and
 `cargo clippy -- -D warnings` with the `v2` feature.
 

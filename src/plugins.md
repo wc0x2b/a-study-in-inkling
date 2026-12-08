@@ -6,7 +6,7 @@ model.
 
 The three plugins are in the
 [maki-local-models](https://github.com/wc0x2b/maki-local-models) package. The
-`init.lua` in [The config files](files.md) installs it from GitHub with this
+`init.lua` in [Config files](files.md) installs it from GitHub with this
 line. Start the maki TUI one time to approve it:
 
 ```lua

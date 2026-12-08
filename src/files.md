@@ -1,4 +1,4 @@
-# The config files
+# Config files
 
 These are the three files of the config. Put them in `~/.config/maki/`.
 

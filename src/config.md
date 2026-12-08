@@ -1,10 +1,10 @@
-# The config to use
+# Settings to use
 
 Use the G5OLS config: the G5O config with low reasoning, `loop_guard`,
 `failure_memory` and `session_notes`. G5OLS passed `squashfs_v2` in 13 and 25
 minutes.
 
-[The config files](files.md) gives `AGENTS.md`, `init.lua` and
+[Config files](files.md) gives `AGENTS.md`, `init.lua` and
 `providers.toml` in full. Put them in `~/.config/maki/`. `init.lua` installs
 the plugins; see [Plugins](plugins.md).
 

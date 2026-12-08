@@ -8,6 +8,6 @@
 - PLAINH, plain maki with high reasoning as pi had, has no result yet. It is
   the fair comparison with pi.
 - The effect of `failure_memory` is not clear. See [Plugins](plugins.md).
-- A fix in maki should count cut turns in a row, not all turns. Then the
+- A fix in maki should count only the cut turns in a row. Then the
   `max_continuation_turns` workaround is not necessary, and maki can stop a
   model that loops in each turn.

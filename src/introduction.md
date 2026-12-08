@@ -18,8 +18,8 @@ pass. [The bench prompt](prompt.md) gives the full prompt and command.
 
 Most configs have 1 or 2 runs, and two runs of one config can differ a lot.
 For example, pi with no config wrote no code in 45 minutes in one run, and
-passed in 51 minutes in the next. Thus read each recommendation as the best
-result so far, not as a measured difference.
+passed in 51 minutes in the next. Thus each recommendation is the best result so
+far. The runs do not measure the size of a difference.
 
 ## Summary of the results on squashfs_v2
 

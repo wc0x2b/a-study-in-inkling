@@ -15,7 +15,7 @@ Set `always_thinking = "low"`.
 Low reasoning gave the fastest passes with the G5O config. With no config,
 low reasoning changed plain maki from 0 passes in 4 runs to 2 passes in 2 runs.
 
-## Why low reasoning helps
+## Reasoning loops
 
 Inkling 2 Mini can repeat one sentence in its reasoning until the output
 limit cuts the turn. In G5O, 21 of 125 long reasoning blocks had more than 20%
