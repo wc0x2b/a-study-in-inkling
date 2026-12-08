@@ -8,9 +8,12 @@ minutes.
 `providers.toml` in full. Put them in `~/.config/maki/`. `init.lua` installs
 the plugins; see [Plugins](plugins.md).
 
-The `init.lua` in this book has one change from G5OLS: it sets
-`agent.max_continuation_turns = 100000`. G5OLS did not set it. See
-[Output limit and cut turns](output-limit.md).
+The config in this book has two changes from G5OLS:
+
+- `init.lua` sets `agent.max_continuation_turns = 100000`. See
+  [Output limit and cut turns](output-limit.md).
+- The maki-local-models package has a newer `session_notes`. See
+  [Plugins](plugins.md).
 
 ## Profiles
 

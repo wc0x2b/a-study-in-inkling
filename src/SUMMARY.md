@@ -3,6 +3,7 @@
 [Introduction](introduction.md)
 
 - [The bench prompt](prompt.md)
+- [Run it yourself](run.md)
 
 - [Settings to use](config.md)
 - [Reasoning level](reasoning.md)

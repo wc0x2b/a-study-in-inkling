@@ -31,10 +31,19 @@ runs compacted every 1 to 2 minutes and used 45 to 63% of their tool calls on
 the C reference. G5 used 21%. The notes keep the struct fields, sizes and line
 numbers through each compaction.
 
-The notes limit is 16 KB. The tool description gives the limit, and notes over
-the limit are cut and saved. Before these changes, the model wrote 60 to 70 KB
-of notes in one call, its turn ended in the middle of the call, and the call
-failed.
+The maki-local-models package has a newer `session_notes` than the G5OLS
+runs used:
+
+- In G5OLS, the limit was 4 KB, only the error gave it, and the tool refused
+  notes over the limit.
+- In the package, the limit is 16 KB, the tool description gives it, and notes
+  over the limit are cut and saved.
+
+The changes came from runs by hand of the G5O config. In one run, the model
+wrote 60 to 70 KB of notes in one call, its turn ended in the middle of the
+call, and the call failed. In another, the tool refused 12 KB of notes, and
+maki compacted before the model could send them again. No scored run on
+`squashfs_v2` used the newer tool.
 
 ## loop_guard
 
