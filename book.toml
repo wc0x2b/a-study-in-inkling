@@ -6,3 +6,6 @@ src = "src"
 
 [build]
 build-dir = "book"
+
+[output.html]
+git-repository-url = "https://github.com/wc0x2b/a-study-in-inkling"
