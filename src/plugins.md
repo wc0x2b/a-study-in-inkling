@@ -1,10 +1,10 @@
 # Plugins
 
-Load `loop_guard`, `failure_memory` and `session_notes`. Do not load
+Load `loop_guard`, `failure_memory`, `session_notes` and `crate_guard`. Do not load
 `destructive_guard`, `verify_guard`, `ask_file` or `orchestrator` for this
 model.
 
-The three plugins are in the
+The four plugins are in the
 [maki-local-models](https://github.com/wc0x2b/maki-local-models) package. The
 `init.lua` in [Config files](files.md) installs it from GitHub with this
 line. Start the maki TUI one time to approve it:
@@ -45,6 +45,38 @@ call, and the call failed. In another, the tool refused 12 KB of notes, and
 maki compacted before the model could send them again. No scored run on
 `squashfs_v2` used the newer tool.
 
+## crate_guard
+
+This plugin finds Rust files that no `mod` line reaches from a crate root. It
+looks after each tool call that can write files: `bash`, `write` and the edit
+tools. While a `mod` line is missing, it puts a note in front of the tool
+result, for example:
+
+> crate_guard: `cargo check` does not compile backhand/src/v2/ (8 files),
+> because backhand/src/lib.rs has no `mod v2;`. Add that line now, with the
+> same `#[cfg]` as the modules next to it. Then run `cargo check` and fix the
+> errors.
+
+The note comes again after 5 more calls. After two notes, the plugin refuses
+each write into that module until the `mod` line is there. Writes to the
+parent file, `cargo` commands and reads still run.
+
+The first version put the note after the tool result and did not refuse
+writes. In its two runs (G5OLG), the model got the note 8 and 6 times, and
+had not added `mod v2` when the runs were stopped at 17 minutes. The model
+read the long tool output and went on with its plan. It acted on errors, so the plugin now
+refuses writes.
+
+| Config | Runs | Passed | Time |
+|---|---|---|---|
+| G5OLR (no plugin, no rule) | 1 | 0 | stopped at 41 min |
+| G5OLG (first version) | 2 | 0 | stopped at 17 min |
+| G5OLG2 (G5OLR and `crate_guard`) | 2 | 2 | 7 and 31 min |
+| LIVE2 (`crate_guard` and the `mod` line rule) | 2 | 2 | 7 and 10 min |
+
+In LIVE2, the plugin gave 7 notes in one run. In G5OLG2, it refused one write,
+and then the model added `mod v2`.
+
 ## loop_guard
 
 This plugin blocks the third call with the same input since the last file
@@ -78,6 +110,10 @@ The evidence for this plugin is weak:
 At each of the 9 compactions of G5OLS, the plugin kept 2 to 4 of 15 to 31
 failed results. The first G5OLF run repeated one `grep` 200 times and another
 61 times. Keep the plugin until more runs show a difference.
+
+LIVEN is LIVE2 without `loop_guard` and `failure_memory`. It passed in 15 and
+18 minutes, and LIVE2 in 7 and 10. In the 6 runs of G5OLW and G5OLG2,
+`loop_guard` acted in 1 run, and the model called `notes` in each run.
 
 ## destructive_guard and verify_guard
 

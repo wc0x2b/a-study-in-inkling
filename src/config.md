@@ -1,19 +1,22 @@
 # Settings to use
 
-Use the G5OLS config: the G5O config with low reasoning, `loop_guard`,
-`failure_memory` and `session_notes`. G5OLS passed `squashfs_v2` in 13 and 25
-minutes.
+Use the LIVE2 config: the G5O config with low reasoning, `loop_guard`,
+`failure_memory`, `session_notes` and `crate_guard`, and an `AGENTS.md` rule to
+add the `mod` line of a new module first. LIVE2 passed `squashfs_v2` in 7 and
+10 minutes.
 
 [Config files](files.md) gives `AGENTS.md`, `init.lua` and
 `providers.toml` in full. Put them in `~/.config/maki/`. `init.lua` installs
 the plugins; see [Plugins](plugins.md).
 
-The config in this book has two changes from G5OLS:
+LIVE2 has four changes from G5OLS:
 
 - `init.lua` sets `agent.max_continuation_turns = 100000`. See
   [Output limit and cut turns](output-limit.md).
 - The maki-local-models package has a newer `session_notes`. See
   [Plugins](plugins.md).
+- The package has `crate_guard`. See [Plugins](plugins.md).
+- `AGENTS.md` has the `mod` line rule. See [AGENTS.md rules](agents-md.md).
 
 ## Profiles
 

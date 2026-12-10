@@ -12,6 +12,11 @@ exits, and the TUI waits for a message. The PLAINX run on `squashfs_v2` ended
 this way at about turn 900, after one turn of 32768 tokens that repeated one
 line.
 
+The G5OLPF run ended in the same way at turn 63, after 7 minutes. The model
+started a 39 KB `notes` call, and the output limit cut it. The cut turn had
+the start of the call as text, so maki took it as the answer and ended the
+run. A cut turn with no text gets a "continue" message, so most runs went on.
+
 The cause is in `maki-agent/src/agent/run.rs`. `num_turns` starts at 0 when a
 run starts, each turn adds 1, and a cut turn does not set it back to 0.
 

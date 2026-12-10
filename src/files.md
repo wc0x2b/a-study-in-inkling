@@ -4,7 +4,8 @@ These are the three files of the config. Put them in `~/.config/maki/`.
 
 ## AGENTS.md
 
-This is the `AGENTS.md` of G5OLS, with no changes. The first section has the
+This is the `AGENTS.md` of LIVE2: the one of G5OLS, with the `mod` line rule
+first in "Work in small steps". The first section has the
 rules of one user, and you can change it. [AGENTS.md rules](agents-md.md) gives
 the reasons for the other rules.
 
@@ -34,6 +35,7 @@ the reasons for the other rules.
 - Write a long file in parts of 150 lines or fewer, and run `cargo check` after each part.
 
 # Work in small steps
+- For a new module, first connect it to the crate: add the `mod` line, the feature, and a `mod.rs` that is almost empty. Run `cargo check`. Then add the code one file at a time, and run `cargo check` after each file. `cargo check` does not compile a file that no `mod` line names.
 - Your context window is small. Read at most 3 files, or parts of files, then write code and run `cargo check`.
 - Keep the facts that you will need again, for example struct fields, sizes and line numbers, in the `notes` tool. A summary can replace your context at any time, and your notes stay.
 
@@ -131,8 +133,8 @@ maki.setup(setup)
 
 -- destructive_guard and verify_guard are not loaded. On the bench squashfs_v2
 -- task they never acted, and G5OLS passed without them in 13 and 25 minutes.
--- loop_guard, failure_memory and session_notes are in the maki-local-models
--- package.
+-- loop_guard, failure_memory, session_notes and crate_guard are in the
+-- maki-local-models package.
 maki.pack.add({ "https://github.com/wc0x2b/maki-local-models" })
 ```
 

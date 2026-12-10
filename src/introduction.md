@@ -3,7 +3,7 @@
 This book gives the maki settings to use with Inkling 2 Mini
 (`thinkingmachines/inkling-2-mini`), and the bench results that each setting
 comes from. The bench ran maki 0.7.4. Each config has a name, for example
-G5OLS, and this book gives the full files of the config that it recommends.
+LIVE2, and this book gives the full files of the config that it recommends.
 
 ## The bench task
 
@@ -22,6 +22,23 @@ passed in 51 minutes in the next. Thus each recommendation is the best result so
 far. The runs do not measure the size of a difference.
 
 ## Summary of the results on squashfs_v2
+
+The runs of 9 and 10 December came after the earlier runs, and they found the
+main cause of stalled runs: the model wrote a new module and did not add its
+`mod` line to the crate root. Thus `cargo check` did not compile the new code
+and gave no errors. See [AGENTS.md rules](agents-md.md).
+
+| Config | Runs | Passed | Time |
+|---|---|---|---|
+| LIVE2 (G5OLS, the `mod` line rule and `crate_guard`) | 2 | 2 | 7 and 10 min |
+| G5OLW (G5OLR and the `mod` line rule) | 4 | 4 | 13, 14, 15 and 20 min |
+| G5OLG2 (G5OLR and `crate_guard`) | 2 | 2 | 7 and 31 min |
+| LIVEN (LIVE2 without loop_guard and failure_memory) | 2 | 2 | 15 and 18 min |
+| PLAINLW (PLAINL and the `mod` line rule) | 4 | 3 | 18, 21 and 91 min |
+| G5OLR (G5OL and the cut-turn workaround) | 1 | 0 | |
+| G5OLM (G5OLR on upstream maki main) | 1 | 0 | |
+
+The earlier runs:
 
 | Config | Runs | Passed | Time |
 |---|---|---|---|
